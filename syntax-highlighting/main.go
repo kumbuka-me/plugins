@@ -5,16 +5,16 @@ import (
 	"regexp"
 	"strings"
 
-	chromahtml "github.com/alecthomas/chroma/v2/formatters/html"
-	"github.com/alecthomas/chroma/v2/lexers"
-	"github.com/alecthomas/chroma/v2/styles"
+	chromahtml "github.com/alecthomas/chroma/v3/formatters/html"
+	"github.com/alecthomas/chroma/v3/lexers"
+	"github.com/alecthomas/chroma/v3/styles"
 	sdk "github.com/kumbuka-me/sdk"
 )
 
 var (
-	highlightFormatter = chromahtml.New(chromahtml.WithClasses(true))
-	highlightStyle     = styles.Get("github-dark")
-	highlightLanguages = func() map[string]string {
+	highlightFormatter                  = chromahtml.New(chromahtml.WithClasses(true))
+	highlightStyle, highlightStyleFound = styles.Lookup("github-dark")
+	highlightLanguages                  = func() map[string]string {
 		names := lexers.Names(true)
 		identifier := regexp.MustCompile(`[^a-z0-9+#]+`)
 		languages := make(map[string]string, len(names))
@@ -33,7 +33,7 @@ func main() {}
 
 // init validates the configured Chroma style and registers the code highlighter.
 func init() {
-	if highlightStyle == nil {
+	if !highlightStyleFound || highlightStyle == nil {
 		panic("syntax highlighting style is unavailable")
 	}
 	sdk.RegisterModule("chroma", transform)
@@ -61,7 +61,7 @@ func transform(request sdk.RenderRequest) sdk.RenderResult {
 		return sdk.RenderResult{}
 	}
 
-	iterator, err := lexer.Tokenise(nil, request.Source)
+	iterator, err := lexer.Tokenise(request.Source)
 	if err != nil {
 		return sdk.RenderResult{Error: "tokenize code: " + err.Error()}
 	}
