@@ -4,6 +4,9 @@ import (
 	"bytes"
 	"regexp"
 	"strings"
+	"time"
+
+	"github.com/alecthomas/chroma/v3"
 
 	chromahtml "github.com/alecthomas/chroma/v3/formatters/html"
 	"github.com/alecthomas/chroma/v3/lexers"
@@ -33,6 +36,9 @@ func main() {}
 
 // init validates the configured Chroma style and registers the code highlighter.
 func init() {
+	// Preserve the per-match budget used before Chroma 3.1.
+	chroma.MatchTimeout = 250 * time.Millisecond
+
 	if !highlightStyleFound || highlightStyle == nil {
 		panic("syntax highlighting style is unavailable")
 	}
