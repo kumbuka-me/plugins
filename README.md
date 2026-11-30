@@ -96,3 +96,11 @@ The release wizard supports the macOS system Bash (3.2) and Linux Bash. It resto
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
+
+### Compiler comparison
+
+The default remains Go. Use `make build COMPILER=tinygo` to rebuild all packages
+with TinyGo, or `make build-plugin PLUGIN=callouts COMPILER=tinygo` for one plugin.
+TinyGo must be installed and the SDK build tool must support `--compiler`.
+Use separate `DIST` directories for compiler comparisons; packages keep their
+manifest versions and must pass runtime compatibility tests before deployment.

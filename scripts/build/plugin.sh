@@ -3,12 +3,13 @@ set -eu
 
 plugin=${1:?plugin directory required}
 dist=${2:-dist}
+compiler=${3:-go}
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 cd "$root"
 
 plugin=${plugin%/}
 manifest="$plugin/plugin.yaml"
-kumbuka_plugin="$root/bin/kumbuka-plugin"
+kumbuka_plugin=${KUMBUKA_PLUGIN:-"$root/bin/kumbuka-plugin"}
 
 # validate_build checks that the selected plugin and its build tool exist.
 validate_build() {
@@ -33,7 +34,11 @@ build_sources() {
   rm -rf "$plugin/dist"
   (
     cd "$plugin"
-    "$kumbuka_plugin" build
+    if [ "$compiler" = go ]; then
+      "$kumbuka_plugin" build
+    else
+      "$kumbuka_plugin" build --compiler="$compiler"
+    fi
   )
 }
 

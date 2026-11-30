@@ -40,6 +40,7 @@ RELEASE_REMOTE ?= origin
 
 ## Build Configuration
 DIST ?= dist
+COMPILER ?= go
 PLUGIN ?=
 BUMP ?=
 PLUGIN_DIRS := $(sort $(patsubst %/plugin.yaml,%,$(wildcard */plugin.yaml)))
@@ -91,13 +92,13 @@ build: $(NODE_MODULES) $(KUMBUKA_PLUGIN) check-plugins ## Build all versioned pl
 	@mkdir -p "$(DIST)"
 	@set -eu; \
 	for plugin in $(PLUGIN_DIRS); do \
-		./scripts/build/plugin.sh "$$plugin" "$(DIST)"; \
+		./scripts/build/plugin.sh "$$plugin" "$(DIST)" "$(COMPILER)"; \
 	done
 
 .PHONY: build-plugin
 build-plugin: $(NODE_MODULES) $(KUMBUKA_PLUGIN) check-plugins ## Build PLUGIN=<name> as a versioned package.
 	@test -n "$(PLUGIN)" || { echo "PLUGIN is required" >&2; exit 1; }
-	./scripts/build/plugin.sh "$(PLUGIN)" "$(DIST)"
+	./scripts/build/plugin.sh "$(PLUGIN)" "$(DIST)" "$(COMPILER)"
 
 .PHONY: docs
 docs: $(NODE_MODULES) $(SCRIPT_REQUIREMENTS) ## Generate plugin pages and previews into DOCS_DIR.
