@@ -92,7 +92,7 @@ capture_previews() {
 main() {
   require_tools
   work=$(mktemp -d "${TMPDIR:-/tmp}/kumbuka-plugin-previews.XXXXXX")
-  trap 'rm -rf "$work"' 0
+  trap 'if [ "${PREVIEW_KEEP_WORK:-0}" = 1 ]; then printf "Preview work directory: %s\n" "$work" >&2; else rm -rf "$work"; fi' 0
   trap 'exit 1' 1 2 3 15
 
   dist="$work/dist"

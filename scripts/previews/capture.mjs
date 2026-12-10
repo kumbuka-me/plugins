@@ -240,9 +240,14 @@ async function assertRunbook(page) {
 }
 
 async function assertOpenAPI(page) {
-  const frames = page.locator("iframe.kumbuka-plugin-frame");
+  const block = page.locator('[data-kumbuka-plugin="me.kumbuka.openapi"][data-kumbuka-module="reference"]');
+  assert.equal(await block.count(), 1, "OpenAPI postprocessor did not produce exactly one reference block");
+  assert.equal(await block.locator(":scope > [data-kumbuka-fallback] .openapi-source[data-kumbuka-payload]").count(), 1, "OpenAPI renderer payload is missing from generated HTML");
+  const catalog = await page.locator("#kumbuka-plugin-modules").textContent();
+  assert.ok(JSON.parse(catalog || "[]").some((module) => module.plugin_id === "me.kumbuka.openapi" && module.module_id === "reference"), "OpenAPI browser module is missing from static site catalog");
+  const frames = block.locator("iframe.kumbuka-plugin-frame");
   await frames.first().waitFor({ state: "visible" });
-  const frame = page.frameLocator("iframe.kumbuka-plugin-frame");
+  const frame = block.frameLocator("iframe.kumbuka-plugin-frame");
   await frame.getByText("Example API", { exact: true }).first().waitFor({ state: "visible" });
   await frame.getByText("Health check", { exact: true }).first().waitFor({ state: "visible" });
   const download = page.getByRole("button", { name: "Download original specification" });
@@ -311,6 +316,16 @@ try {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(15_000);
+  page.on("console", (message) => {
+    if (["error", "warning"].includes(message.type())) {
+      console.error(`[browser ${message.type()}] ${message.location().url}: ${message.text()}`);
+    }
+  });
+  page.on("pageerror", (error) => console.error("[browser exception]", error));
+  page.on("requestfailed", (request) => console.error(`[browser request failed] ${request.url()}: ${request.failure()?.errorText}`));
+  page.on("response", (response) => {
+    if (response.status() >= 400) console.error(`[browser HTTP ${response.status()}] ${response.url()}`);
+  });
 
   for (const plugin of plugins) {
     await capturePreview(page, plugin);
