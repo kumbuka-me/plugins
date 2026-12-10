@@ -32,6 +32,8 @@ JS
 
 "$repo/node_modules/.bin/tsc" "$root/browser.ts" --target ES2022 --lib ES2022,DOM,DOM.Iterable --strict --outDir "$work"
 {
+  cat "$root/storage.js"
+  printf '\n;\n'
   cat "$work/scalar.js"
   printf '\n;\n'
   cat "$work/browser.js"
