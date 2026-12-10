@@ -124,3 +124,17 @@ In Visual mode, external-file macros render their repository content through Kum
 - [GitHub repository contents API](https://docs.github.com/en/rest/repos/contents)
 - [GitLab repository files API](https://docs.gitlab.com/api/repository_files/)
 - [OWASP SSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
+
+## Source-backed code blocks
+
+Use an existing configured repository connection to retrieve source text for any enabled fenced-code renderer:
+
+````markdown
+```openapi source="repository:echo/docs/openapi.yaml"
+```
+
+```mermaid source="repository:echo/docs/architecture.mmd"
+```
+````
+
+The portion after `repository:` is the configured source name followed by the file path. The resolver uses the same repository access, cache lifetime and error handling as the External Files macro. No direct dependency on OpenAPI or Mermaid is introduced. Repository references require External Files to be enabled; the target fenced-code renderer is configured independently. Only configure repository connections whose content may be viewed by authenticated wiki users.

@@ -16,6 +16,9 @@ func main() {}
 
 // init registers the external-file macro and cache administration action with the Kumbuka SDK.
 func init() {
+	sdk.RegisterSourceResolver("repository-source", func(reference string) (string, error) {
+		return resolveRepositorySource(reference, sdk.Resources().Get, sdk.Settings().Get, sdk.HTTP().Do)
+	})
 	sdk.RegisterLocalizedMacro("external-files", parse, func(invocation sdk.LocalizedMacro[options]) (sdk.Result, error) {
 		return render(invocation.Value, sdk.Resources().Get, sdk.Settings().Get, sdk.HTTP().Do, localize.For(invocation.Locale)), nil
 	})
