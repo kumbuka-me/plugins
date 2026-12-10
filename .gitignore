@@ -9,6 +9,7 @@ coverage.out
 # Generated browser-module bundles
 /*/assets/plugin.js
 /*/assets/headless.js
+/openapi/assets/THIRD_PARTY_LICENSES.txt
 
 /docs/site/
 

@@ -239,6 +239,33 @@ async function assertRunbook(page) {
   ]);
 }
 
+async function assertOpenAPI(page) {
+  const frames = page.locator("iframe.kumbuka-plugin-frame");
+  await frames.first().waitFor({ state: "visible" });
+  const frame = page.frameLocator("iframe.kumbuka-plugin-frame");
+  await frame.getByText("Example API", { exact: true }).first().waitFor({ state: "visible" });
+  await frame.getByText("Health check", { exact: true }).first().waitFor({ state: "visible" });
+  const download = page.getByRole("button", { name: "Download original specification" });
+  await download.waitFor({ state: "visible" });
+  const [file] = await Promise.all([page.waitForEvent("download"), download.click()]);
+  assert.equal(file.suggestedFilename(), "openapi.yaml");
+  const contents = await readFile(await file.path(), "utf8");
+  assert.match(contents, /openapi: 3\.0\.3/);
+
+  const oldFrame = await frames.first().elementHandle();
+  await page.evaluate(() => {
+    document.documentElement.style.colorScheme = "dark";
+    document.documentElement.dataset.theme = "Dark";
+  });
+  await page.waitForFunction((old) => !old.isConnected, oldFrame);
+  await frame.getByText("Example API", { exact: true }).first().waitFor({ state: "visible" });
+  assert.equal(await frame.locator("html").evaluate((node) => node.style.colorScheme), "dark");
+  await page.evaluate(() => {
+    document.documentElement.style.colorScheme = "light";
+    document.documentElement.dataset.theme = "Light";
+  });
+}
+
 async function capturePreview(page, plugin) {
   const path = `/${plugin}/`;
   const response = await page.goto(new URL(path, baseURL).toString(), {
@@ -256,6 +283,7 @@ async function capturePreview(page, plugin) {
     await assertIncludes(page);
   }
   if (plugin === "runbook") await assertRunbook(page);
+  if (plugin === "openapi") await assertOpenAPI(page);
   if (assertOnly) return;
 
   await page.addStyleTag({ content: previewCSS });

@@ -1,0 +1,19 @@
+api_version: 1
+provider: Kumbuka
+id: me.kumbuka.openapi
+name: OpenAPI
+version: 0.1.0
+description: Render read-only interactive OpenAPI references with Scalar.
+icon: book-open-lucide
+default_enabled: false
+modules:
+  - type: renderer-extension
+    id: fences
+    stage: postprocess
+    usage:
+      - fence: openapi
+  - type: browser-module
+    id: reference
+    javascript: plugin.js
+    css: plugin.css
+permissions: [browser:render]

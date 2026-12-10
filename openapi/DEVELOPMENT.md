@@ -1,0 +1,5 @@
+# OpenAPI development
+
+Use the first-party browser build and packaging pipeline. The candidate Scalar version is pinned in `package.json`; its dependency lockfile must be generated and committed before building. Run `npm install --prefix openapi --package-lock-only --ignore-scripts` once, review the resulting lock and license notices, then use `make build-plugin PLUGIN=openapi`. `browser-build.sh` deliberately fails if the lockfile is absent.
+
+Before release, verify the exact installed Scalar version's classic bundle, configuration and CSP behavior in Playwright. Confirm no runtime requests, external dependencies, authentication persistence or unexpected navigation. Use `make previews PREVIEW_PLUGINS=openapi KUMBUKA_CLI=/path/to/new/kumbuka-cli KUMBUKA_PLUGIN=/path/to/new/kumbuka-plugin` to produce the real `assets/preview.png` required by the repository's plugin validation. The preview path runs the direct packager, so it does not require a pre-existing preview. Do not publish this development version until those checks pass.

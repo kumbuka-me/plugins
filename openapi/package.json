@@ -1,0 +1,7 @@
+{
+  "name": "kumbuka-openapi-renderer",
+  "private": true,
+  "dependencies": {
+    "@scalar/api-reference": "1.86.0"
+  }
+}
