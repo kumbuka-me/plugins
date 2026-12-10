@@ -16,17 +16,24 @@ const host = globalThis as typeof globalThis & {
 
 // rejectNetwork makes all Scalar-mediated requests fail closed, independently of the sandbox CSP.
 function rejectNetwork(): Promise<Response> {
-  return Promise.reject(new Error("Network requests are disabled in OpenAPI references"));
+  return Promise.reject(
+    new Error("Network requests are disabled in OpenAPI references"),
+  );
 }
 
 // readSpecification extracts only validated, inert JSON from the host fallback.
 function readSpecification(html: string): string {
   const document = new DOMParser().parseFromString(html, "text/html");
-  const source = document.querySelector(".openapi-source")?.getAttribute("data-kumbuka-payload");
+  const source = document
+    .querySelector(".openapi-source")
+    ?.getAttribute("data-kumbuka-payload");
   if (!source) throw new Error("Missing OpenAPI specification");
-  const bytes = Uint8Array.from(atob(source), (character) => character.charCodeAt(0));
+  const bytes = Uint8Array.from(atob(source), (character) =>
+    character.charCodeAt(0),
+  );
   const json = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-  if (bytes.length > 262144) throw new Error("Specification exceeds size limit");
+  if (bytes.length > 262144)
+    throw new Error("Specification exceeds size limit");
   validateOfflineDocument(JSON.parse(json));
   return json;
 }
@@ -49,9 +56,14 @@ function validateOfflineDocument(document: unknown): void {
       pending.push(...value);
     } else if (value && typeof value === "object") {
       for (const [key, child] of Object.entries(value)) {
-        if (key === "$id" || key === "externalValue") throw new Error("External references are disabled");
-        if (["$ref", "$dynamicRef", "$recursiveRef", "operationRef"].includes(key) &&
-            (typeof child !== "string" || !child.startsWith("#"))) {
+        if (key === "$id" || key === "externalValue")
+          throw new Error("External references are disabled");
+        if (
+          ["$ref", "$dynamicRef", "$recursiveRef", "operationRef"].includes(
+            key,
+          ) &&
+          (typeof child !== "string" || !child.startsWith("#"))
+        ) {
           throw new Error("External references are disabled");
         }
         pending.push(child);
@@ -61,7 +73,10 @@ function validateOfflineDocument(document: unknown): void {
 }
 
 // render creates a read-only reference inside the existing opaque plugin frame.
-async function render(root: HTMLElement, context: OpenAPIRenderContext): Promise<void> {
+async function render(
+  root: HTMLElement,
+  context: OpenAPIRenderContext,
+): Promise<void> {
   if (typeof host.Scalar?.createApiReference !== "function") {
     throw new Error("Missing bundled Scalar renderer");
   }
