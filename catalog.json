@@ -504,6 +504,13 @@
       "provider": "Kumbuka",
       "versions": [
         {
+          "version": "1.11.2",
+          "api_version": 1,
+          "released_at": "2026-12-10T14:46:05Z",
+          "package_url": "https://github.com/kumbuka-me/plugins/releases/download/external-files/v1.11.2/external-files-1.11.2.kumbukaplugin",
+          "sha256": "c215de898cf1262a1db77f5f00a4032fc8e042e7588aa378dac2a7751399edc0"
+        },
+        {
           "version": "1.10.6",
           "api_version": 1,
           "released_at": "2026-11-03T15:06:05Z",
@@ -985,6 +992,20 @@
           "released_at": "2026-09-30T07:56:00Z",
           "package_url": "https://github.com/kumbuka-me/plugins/releases/download/numbered-lists/v1.0.0/numbered-lists-1.0.0.kumbukaplugin",
           "sha256": "265fda1aa2fc08b507db87242cf64ac47c1b26de95e0abf328b20f77a9d2a77b"
+        }
+      ]
+    },
+    {
+      "id": "me.kumbuka.openapi",
+      "name": "OpenAPI",
+      "provider": "Kumbuka",
+      "versions": [
+        {
+          "version": "0.1.2",
+          "api_version": 1,
+          "released_at": "2026-12-10T14:45:48Z",
+          "package_url": "https://github.com/kumbuka-me/plugins/releases/download/openapi/v0.1.2/openapi-0.1.2.kumbukaplugin",
+          "sha256": "da3337a3ed079ecaab846b939c4ba58d53d5f5f04ad9b278f0265cd74329662e"
         }
       ]
     },
