@@ -1904,6 +1904,13 @@
       "provider": "Kumbuka",
       "versions": [
         {
+          "version": "1.6.3",
+          "api_version": 1,
+          "released_at": "2026-12-12T21:46:59Z",
+          "package_url": "https://github.com/kumbuka-me/plugins/releases/download/syntax-highlighting/v1.6.3/syntax-highlighting-1.6.3.kumbukaplugin",
+          "sha256": "2f97130e48580629671f338c7ba44f5e87e47ed5977710edd82adc81489747b1"
+        },
+        {
           "version": "1.6.2",
           "api_version": 1,
           "released_at": "2026-11-29T08:57:07Z",
