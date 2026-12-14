@@ -14,6 +14,7 @@ Reference the existing specification directly from a Markdown page:
 
 ````markdown
 ```openapi source="docs/openapi.yaml"
+
 ```
 ````
 
@@ -25,6 +26,7 @@ In the wiki, upload a YAML or JSON attachment and choose **Insert as code block*
 
 ````markdown
 ```openapi source="/attachments/42/openapi.yaml"
+
 ```
 ````
 
@@ -32,6 +34,7 @@ To reuse a repository specification instead, enable External Files and configure
 
 ````markdown
 ```openapi source="repository:echo/docs/openapi.yaml"
+
 ```
 ````
 
@@ -67,7 +70,7 @@ JSON is supported too:
 
 OpenAPI 3.0.x and 3.1.x are accepted. Use JSON-compatible YAML, quote response-code keys and avoid YAML anchors and aliases. External references, external example values and JSON Schema base URI changes are rejected. Internal fragment references are retained for Scalar. Validation checks the basic structure, not every rule of the OpenAPI specification.
 
-The plugin has no HTTP permission. Scalar receives the normalized specification directly, with request functionality, telemetry, credential persistence and Agent disabled. The existing browser sandbox remains in force. Do not include real secrets in a published specification.
+The plugin has no HTTP permission. Scalar receives the normalized specification directly, with request functionality, telemetry, credential persistence and Agent disabled. The existing browser sandbox remains in force. A plugin-local, in-memory storage adapter runs before Scalar initializes; preferences are discarded whenever the frame is recreated and never access browser-persistent storage. Do not include real secrets in a published specification.
 
 The fallback contains the API title, version, description, operation summaries. The host provides a download of the specification text supplied to the renderer outside the sandbox. Theme changes remount the reference without reloading the page; expanded operation state is reset. The static overview remains available without JavaScript and during PDF export. The database-backed application accepts inline, attachment and configured repository sources; filesystem paths are only available in the CLI.
 

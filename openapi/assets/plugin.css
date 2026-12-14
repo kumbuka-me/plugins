@@ -17,3 +17,19 @@
   --scalar-border-color: var(--border);
   --scalar-font: system-ui, sans-serif;
 }
+
+/* Size the embedded reference to its content as models expand and collapse. */
+#kumbuka-openapi-reference .references-layout {
+  min-height: 0;
+}
+
+/* Keep the desktop navigation from holding the iframe at its previous height. */
+#kumbuka-openapi-reference .references-layout .t-doc__sidebar {
+  height: auto;
+  align-self: start;
+}
+
+/* Scalar inserts this viewport-sized spacer while lazy sections initialize. */
+#kumbuka-openapi-reference .references-container > .h-dvh:empty:last-child {
+  height: 0;
+}

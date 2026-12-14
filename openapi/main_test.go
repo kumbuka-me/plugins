@@ -106,6 +106,31 @@ func TestParseBlock(t *testing.T) {
 		_, err := parseBlock(strings.Repeat("x", maxSpecBytes+1))
 		require.ErrorContains(t, err, "256 KiB")
 	})
+
+	t.Run("multiple documents", func(t *testing.T) {
+		t.Parallel()
+		_, err := parseBlock(example + "---\n" + example)
+		require.ErrorContains(t, err, "exactly one specification document")
+	})
+
+	t.Run("invalid UTF-8", func(t *testing.T) {
+		t.Parallel()
+		_, err := parseBlock(example + "#\xff\n")
+		require.ErrorContains(t, err, "UTF-8")
+	})
+
+	t.Run("nesting limit", func(t *testing.T) {
+		t.Parallel()
+		nested := strings.Repeat("[", maxDepth+1) + "0" + strings.Repeat("]", maxDepth+1)
+		_, err := parseBlock(example + "x-nested: " + nested + "\n")
+		require.ErrorContains(t, err, "nesting or node limit")
+	})
+
+	t.Run("node limit", func(t *testing.T) {
+		t.Parallel()
+		_, err := parseBlock(example + "x-many: [" + strings.Repeat("0,", maxNodes) + "0]\n")
+		require.ErrorContains(t, err, "nesting or node limit")
+	})
 }
 
 func TestTransform(t *testing.T) {

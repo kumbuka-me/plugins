@@ -131,9 +131,11 @@ Use an existing configured repository connection to retrieve source text for any
 
 ````markdown
 ```openapi source="repository:echo/docs/openapi.yaml"
+
 ```
 
 ```mermaid source="repository:echo/docs/architecture.mmd"
+
 ```
 ````
 
