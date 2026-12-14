@@ -17,3 +17,8 @@
   --scalar-border-color: var(--border);
   --scalar-font: system-ui, sans-serif;
 }
+
+/* Size the embedded reference to its content as models expand and collapse. */
+#kumbuka-openapi-reference .references-layout {
+  min-height: 0;
+}
